@@ -21,7 +21,6 @@ export default function Footer() {
             GitHub ↗
           </a>
         </nav>
-        <p>e-Syntagma · Ανεξάρτητο ψηφιακό εγχείρημα.</p>
       </div>
     </footer>
   );

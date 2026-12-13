@@ -12,7 +12,7 @@
   --color-blue-700: #17365d;
   --color-blue-800: #17365d;
   --spacing: 0.25rem;
-  --radius-sm: 0.25rem;
+  --radius-sm: 0.45rem;
 }
 
 :root {
@@ -373,17 +373,19 @@ input::placeholder {
 
 .site-footer {
   background: var(--navigation-background);
-  font-size: 0.75rem;
+  font: 400 0.8125rem/1.5 var(--font-sans);
   color: var(--muted);
 }
 
 .footer-grid {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.5rem 1.5rem;
   max-width: var(--container);
+  padding-block: 0.25rem;
+  text-align: right;
 }
 
 .footer-grid > p {
@@ -395,7 +397,8 @@ input::placeholder {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  justify-content: flex-end;
+  gap: 0.25rem 1.25rem;
 }
 
 .site-footer nav a {
@@ -1239,8 +1242,8 @@ body:has(.focus-reading) :is(.site-header, .site-footer, .breadcrumbs) {
     grid-column: 2;
     grid-row: 1;
     background: var(--page-background);
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
     pointer-events: none;
   }
 
