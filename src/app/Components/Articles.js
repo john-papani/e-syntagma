@@ -1,110 +1,77 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import articles from "../../../public/syntagma.json";
-import { useRouter } from "next/navigation";
+import ArticleNav from "./ArticleNav";
+import { sections, sectionFor, articleId, articleTitle, normalize } from "./constitution";
 
-export default function Articles({ isSearching, setIsSearching }) {
-  const [query, setQuery] = useState("");
-  const router = useRouter();
+function SearchExcerpt({ article, term }) {
+  const paragraph = article.content.find((text) => normalize(text).includes(term));
+  if (!paragraph) return null;
+  const index = normalize(paragraph).indexOf(term);
+  const start = Math.max(0, index - 70);
+  const end = Math.min(paragraph.length, index + term.length + 110);
+  return <p className="search-excerpt"><span className="sr-only">Απόσπασμα: </span>{start > 0 && "…"}{paragraph.slice(start, index)}<mark>{paragraph.slice(index, index + term.length)}</mark>{paragraph.slice(index + term.length, end)}{end < paragraph.length && "…"}</p>;
+}
 
-  const normalize = (str) =>
-    str
-      .normalize("NFD") // Decompose accented letters
-      .replace(/[\u0300-\u036f]/g, "") // Remove diacritics
-      .toLowerCase(); // Make it lowercase
+export default function Articles() {
+  const params = useSearchParams();
+  const query = params.get("q") || "";
+  const term = normalize(query.trim());
+  const selected = sections.find((section) => section.id === params.get("section")) || sections[0];
+  const visible = articles.filter((article) => term
+    ? normalize(`${article.title} ${article.content.join(" ")}`).includes(term)
+    : sectionFor(article).id === selected.id);
+  const context = new URLSearchParams();
+  context.set("section", selected.id);
+  if (query) context.set("q", query);
 
-  const filteredArticles = articles.filter((article) => {
-    const fullText = article.title + " " + article.content.join(" ");
-    return normalize(fullText).includes(normalize(query));
-  });
-
-  const exportNumberArticle = (index) => {
-    const article = articles[index];
-    const title = article.title.split(" - ")[0];
-    const number = title.split(" ")[1].toLowerCase();
-    return number;
-  };
-
-  function parseArticleNumber(articleNumber) {
-    const match = articleNumber.match(/^(\d+)([a-zα-ω]?)$/i);
-    if (!match) return { number: NaN, suffix: "" };
-
-    const number = parseInt(match[1], 10);
-    const suffix = match[2] ? "A" : "";
-
-    return number + suffix;
+  function updateSearch(value) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set("q", value);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
   }
 
   return (
-    <div className="md:max-w-3xl w-[95%] mx-auto space-y-6">
-      <div className="my-5 z-10 ">
-        <input
-          type="text"
-          placeholder="Αναζήτηση άρθρων..."
-          value={query}
-          // disabled
-          onChange={(e) => {
-            const value = e.target.value;
-            setQuery(value);
-            setIsSearching(value.trim() !== "");
-          }}
-          className="w-full px-4  py-2 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
-      {filteredArticles.length === 0 ? (
-        <p className="text-center text-gray-500 mt-10">
-          Δεν βρέθηκαν αποτελέσματα.
-        </p>
-      ) : (
-        filteredArticles.map((article, index) => (
-          <div
-            key={index}
-            id={`article-${index}`}
-            className="bg-white rounded-xl shadow-xl   p-2 md:p-6 space-y-3 scroll-mt-24"
-          >
-            <h2 className="text-base md:text-xl font-bold text-gray-800">
-              {article.title.split(" - ")[0]} - {article.title.split(" - ")[2]}
-            </h2>
-            <p>
-              <a
-                href={`https://www.hellenicparliament.gr/Vouli-ton-Ellinon/To-Politevma/Syntagma/article-${parseArticleNumber(
-                  exportNumberArticle(index)
-                )}/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:underline md:text-sm text-xs"
-              >
-                Πηγή
-              </a>
-              <span className="text-xs md:text-sm text-gray-500">
-                {" - "}
-                {article.date}
-              </span>
-            </p>
-
-            <ul className="list-none list-inside text-gray-700 space-y-1 text-justify md:text-base text-sm max-h-[40vh] overflow-y-auto px-1">
-              {article.content.map((paragraph, i) =>
-                paragraph === "Καταργείται" ? (
-                  <li key={i} className="text-red-500 font-bold italic p-2">
-                    {paragraph}
-                  </li>
-                ) : (
-                  <li key={i}>{paragraph}</li>
-                )
-              )}
-            </ul>
-            <button
-              onClick={() =>
-                router.push(`/syntagma/${exportNumberArticle(index)}`)
-              }
-              className="text-blue-600 hover:underline text-sm italic"
-            >
-              Δες το άρθρο
-            </button>
+    <div className="constitution-shell">
+      <header className="library-heading">
+        <h1>Το Σύνταγμα της Ελλάδας</h1>
+        <div className="constitution-search">
+          <label htmlFor="article-search" className="sr-only">Αναζήτηση στο Σύνταγμα</label>
+          <input id="article-search" type="search" value={query} placeholder="Αριθμός, θέμα ή λέξη…" onChange={(event) => updateSearch(event.target.value)} />
+        </div>
+      </header>
+      <div className="constitution-layout">
+        <ArticleNav selected={selected} />
+        <section className="constitution-content" aria-labelledby="section-heading" tabIndex={0}>
+          <div className="section-heading">
+            <div>
+              <p className="index-label">{term ? "Αναζήτηση σε όλο το Σύνταγμα" : selected.part}</p>
+              <h2 id="section-heading">{term ? `Αποτελέσματα για «${query.trim()}»` : selected.title}</h2>
+            </div>
+            {term && <button type="button" className="clear-search" onClick={() => updateSearch("")}>Καθαρισμός</button>}
           </div>
-        ))
-      )}
+          <p className="result-count" role="status">{visible.length} {visible.length === 1 ? "άρθρο" : "άρθρα"}{!term && ` · ${selected.from}${selected.from !== selected.to ? `–${selected.to}` : ""}`}</p>
+          {visible.length === 0 ? <div className="search-empty"><h3>Δεν βρέθηκαν άρθρα</h3><p>Δοκίμασε μια πιο σύντομη λέξη ή τον αριθμό του άρθρου.</p><button onClick={() => updateSearch("")}>Επιστροφή στο ευρετήριο</button></div> : (
+            <ol className="article-index">
+              {visible.map((article) => (
+                <li key={articleId(article)}>
+                  <Link href={`/syntagma/${articleId(article)}?${context}`} className="article-index-link">
+                    <span className="article-number">Άρθρο {articleId(article).toUpperCase()}</span>
+                    <span className="article-index-copy">
+                      <span className="article-index-title">{articleTitle(article)}</span>
+                      {term && <><span className="result-section">{sectionFor(article).title}</span><SearchExcerpt article={article} term={term} /></>}
+                    </span>
+                    <span className="article-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

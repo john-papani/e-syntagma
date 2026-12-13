@@ -1,11 +1,7 @@
-"use client";
-
-import Link from "next/link";
-
 export default function AboutPage() {
   return (
-    <main className="w-[85%] md:w-1/2 mx-auto px-6 py-16 text-gray-800 leading-relaxed">
-      <h1 className="text-4xl font-bold text-center mb-10 text-blue-700">
+    <div className="reading-container reading-page reading-copy">
+      <h1 className="page-title mb-8">
         Σχετικά με την Εφαρμογή
       </h1>
 
@@ -28,7 +24,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mb-10 text-lg">
-        <h2 className="text-2xl font-bold italic mb-2">Σημαντική Σημείωση</h2>
+        <h2 className="text-xl sm:text-2xl font-semibold mb-4">Σημαντική Σημείωση</h2>
         <p>
           Η εφαρμογή <span className="font-semibold underline">ΔΕΝ</span>{" "}
           αποτελεί επίσημη νομική πηγή. Βασίζεται στο αυθεντικό κείμενο του
@@ -44,8 +40,8 @@ export default function AboutPage() {
       </section>
 
       <p className="text-center italic text-gray-600 mt-16">
-        📜 Με σεβασμό στο Σύνταγμα. Με στόχο τη γνώση.
+        Ανεξάρτητο ψηφιακό εγχείρημα. Δεν αποτελεί επίσημη κυβερνητική ιστοσελίδα.
       </p>
-    </main>
+    </div>
   );
 }

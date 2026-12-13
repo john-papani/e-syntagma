@@ -1,33 +1,27 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Inter, Noto_Serif } from "next/font/google";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["greek", "latin"], variable: "--font-interface", display: "swap" });
+const notoSerif = Noto_Serif({ subsets: ["greek", "latin"], variable: "--font-editorial", display: "swap" });
 
 export const metadata = {
   title: "e-Syntagma",
   description:
-    "E-syntagma is a web application that provides information about the Greek Constitution.",
+    "Ανεξάρτητη ψηφιακή βιβλιοθήκη του Συντάγματος της Ελλάδας. Αναζήτηση, ευρετήριο και ανάγνωση των άρθρων.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="el">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100 min-h-screen flex flex-col`}
+        className={`${inter.variable} ${notoSerif.variable} antialiased flex flex-col app-shell`}
       >
+        <a href="#main-content" className="skip-link">Μετάβαση στο περιεχόμενο</a>
         <Navbar />
 
-        <main className="flex-1 pt-16">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
 
         <Footer />
       </body>
