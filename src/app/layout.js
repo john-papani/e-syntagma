@@ -22,7 +22,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="el">
+    <html lang="el" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}`,
+          }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${notoSerif.variable} antialiased flex flex-col app-shell`}
       >
