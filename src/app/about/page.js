@@ -1,47 +1,129 @@
+import Link from "next/link";
+
+export const metadata = {
+  title: "Το εγχείρημα · e-Syntagma",
+  description:
+    "Ο σκοπός, το περιεχόμενο και οι πηγές του e-Syntagma, ενός ανεξάρτητου ψηφιακού εγχειρήματος για τη μελέτη του Συντάγματος της Ελλάδας.",
+};
+
 export default function AboutPage() {
   return (
-    <div className="reading-container reading-page reading-copy">
-      <h1 className="page-title mb-8">
-        Σχετικά με την Εφαρμογή
-      </h1>
+    <article className="site-container about-page">
+      <header className="about-introduction">
+        <div>
+          <h1>Το Σύνταγμα, προσβάσιμο σε όλους.</h1>
+        </div>
+        <div className="about-lead">
+          <p>
+            Το e-Syntagma είναι μια ψηφιακή βιβλιοθήκη του Συντάγματος της
+            Ελλάδας. Δημιουργήθηκε για να διευκολύνει την πρόσβαση στο κείμενο
+            και τη μελέτη του.
+          </p>
+          <Link className="text-link" href="/syntagma">
+            Περιήγηση στο Σύνταγμα →
+          </Link>
+        </div>
+      </header>
 
-      <section className="mb-10 space-y-4 text-lg">
-        <p>
-          Αυτή η εφαρμογή δημιουργήθηκε με σκοπό την{" "}
-          <span className="font-bold">εκπαιδευτική προβολή</span> του
-          <span className="font-bold"> Συντάγματος της Ελλάδας</span>.
-        </p>
-        <p>
-          Στόχος είναι να παρουσιάζονται τα άρθρα του Συντάγματος με έναν{" "}
-          <span className="font-bold">καθαρό, σύγχρονο</span> και
-          <span className="font-bold"> ευανάγνωστο</span> τρόπο, κατάλληλο για
-          μελέτη και κατανόηση.
-        </p>
-        <p>
-          Η εμπειρία σχεδιάστηκε με έμφαση στην αισθητική και την απλότητα,
-          προσφέροντας έναν φιλικό τρόπο περιήγησης στο περιεχόμενο.
-        </p>
-      </section>
+      <div className="about-sections">
+        <div className="about-feature-grid">
+          <section className="about-feature" aria-labelledby="about-purpose">
+            <h2 id="about-purpose">Ο σκοπός</h2>
+            <p>
+              Να μπορεί κάθε αναγνώστης να βρίσκει τη διάταξη που τον ενδιαφέρει
+              και να τη διαβάζει χωρίς περισπασμούς, είτε για μια γρήγορη
+              αναφορά είτε για συστηματική μελέτη.
+            </p>
+          </section>
 
-      <section className="mb-10 text-lg">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4">Σημαντική Σημείωση</h2>
-        <p>
-          Η εφαρμογή <span className="font-semibold underline">ΔΕΝ</span>{" "}
-          αποτελεί επίσημη νομική πηγή. Βασίζεται στο αυθεντικό κείμενο του
-          Συντάγματος, όπως έχει δημοσιευθεί από τη Βουλή των Ελλήνων.{" "}
-          <a
-            href="https://www.hellenicparliament.gr/UserFiles/f3c70a23-7696-49db-9148-f24dce6a27c8/FEK%20211-A-24-12-2019%20NEO%20SYNTAGMA.pdf"
-            target="_blank"
-            className="text-blue-700 underline mt-2 mx-auto italic inline-block hover:text-blue-900 transition"
-          >
-            (Επίσημο PDF του Συντάγματος)
-          </a>
-        </p>
-      </section>
+          <section className="about-feature" aria-labelledby="about-content">
+            <h2 id="about-content">Το περιεχόμενο</h2>
+            <p>
+              Τα άρθρα οργανώνονται στα τέσσερα Μέρη και στις ενότητες του
+              Συντάγματος, με αναζήτηση σε τίτλους και κείμενο. Κάθε άρθρο έχει
+              ξεχωριστή σελίδα ανάγνωσης με τις πηγές του.
+            </p>
+          </section>
+        </div>
 
-      <p className="text-center italic text-gray-600 mt-16">
-        Ανεξάρτητο ψηφιακό εγχείρημα. Δεν αποτελεί επίσημη κυβερνητική ιστοσελίδα.
-      </p>
-    </div>
+        <div className="about-reference-grid">
+          <section aria-labelledby="about-sources">
+            <h2 id="about-sources">Πηγές και αξιοπιστία</h2>
+            <p>
+              Για την επιβεβαίωση μιας διάταξης, ανατρέξτε στο επίσημο κείμενο
+              της Βουλής των Ελλήνων.
+            </p>
+            <a
+              className="about-source-link"
+              href="https://www.hellenicparliament.gr/Vouli-ton-Ellinon/To-Politevma/Syntagma/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Βουλή των Ελλήνων · Επίσημο Σύνταγμα{" "}
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (ανοίγει σε νέα καρτέλα)</span>
+            </a>
+            <p className="about-secondary">
+              Η προέλευση των δεδομένων τεκμηριώνεται στο{" "}
+              <a
+                href="https://github.com/john-papani/syntagma-web-scraping"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                αποθετήριο συλλογής δεδομένων
+                <span className="sr-only"> (ανοίγει σε νέα καρτέλα)</span>
+              </a>
+              .
+            </p>
+          </section>
+
+          <section aria-labelledby="about-creator">
+            <h2 id="about-creator">Ο δημιουργός</h2>
+            <p className="about-creator-name">Ιωάννης Παπανικολάου</p>
+            <p>
+              Ένα προσωπικό ψηφιακό εγχείρημα, με τον κώδικα διαθέσιμο στο
+              GitHub.
+            </p>
+            <nav
+              className="about-creator-links"
+              aria-label="Σύνδεσμοι δημιουργού"
+            >
+              <a
+                href="https://github.com/john-papani"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (ανοίγει σε νέα καρτέλα)</span>
+              </a>
+              <a
+                href="https://john-papani.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Προσωπική ιστοσελίδα <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (ανοίγει σε νέα καρτέλα)</span>
+              </a>
+              <a
+                href="https://github.com/john-papani/e-syntagma"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Κώδικας του έργου <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (ανοίγει σε νέα καρτέλα)</span>
+              </a>
+            </nav>
+          </section>
+        </div>
+      </div>
+
+      <aside
+        className="about-notice"
+        aria-label="Διευκρίνιση για τη χρήση του περιεχομένου"
+      >
+        Ανεξάρτητο εκπαιδευτικό εγχείρημα, χωρίς επίσημη ιδιότητα. Δεν
+        υποκαθιστά το κείμενο που δημοσιεύει η Βουλή των Ελλήνων.
+      </aside>
+    </article>
   );
 }

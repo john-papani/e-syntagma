@@ -10,6 +10,7 @@ description: Design and improve the eSyntagma user interface with a focus on acc
 Create a modern, trustworthy and accessible civic information platform.
 
 The interface should feel like a combination of:
+
 - A modern digital public service
 - A professional legal research platform
 - A well-designed editorial website

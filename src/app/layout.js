@@ -3,8 +3,16 @@ import { Inter, Noto_Serif } from "next/font/google";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
 
-const inter = Inter({ subsets: ["greek", "latin"], variable: "--font-interface", display: "swap" });
-const notoSerif = Noto_Serif({ subsets: ["greek", "latin"], variable: "--font-editorial", display: "swap" });
+const inter = Inter({
+  subsets: ["greek", "latin"],
+  variable: "--font-interface",
+  display: "swap",
+});
+const notoSerif = Noto_Serif({
+  subsets: ["greek", "latin"],
+  variable: "--font-editorial",
+  display: "swap",
+});
 
 export const metadata = {
   title: "e-Syntagma",
@@ -18,10 +26,14 @@ export default function RootLayout({ children }) {
       <body
         className={`${inter.variable} ${notoSerif.variable} antialiased flex flex-col app-shell`}
       >
-        <a href="#main-content" className="skip-link">Μετάβαση στο περιεχόμενο</a>
+        <a href="#main-content" className="skip-link">
+          Μετάβαση στο περιεχόμενο
+        </a>
         <Navbar />
 
-        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
 
         <Footer />
       </body>
