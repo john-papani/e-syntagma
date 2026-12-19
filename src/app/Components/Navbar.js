@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import SearchForm from "./SearchForm";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -40,28 +39,20 @@ export default function Navbar() {
             <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
           </svg>
         </button>
-        <details className="header-disclosure" key={pathname}>
-          <summary>Μενού & αναζήτηση</summary>
-          <div className="header-controls">
-            <nav aria-label="Κύρια πλοήγηση">
-              <Link
-                href="/syntagma"
-                aria-current={
-                  pathname.startsWith("/syntagma") ? "page" : undefined
-                }
-              >
-                Το Σύνταγμα
-              </Link>
-              <Link
-                href="/about"
-                aria-current={pathname === "/about" ? "page" : undefined}
-              >
-                Το εγχείρημα
-              </Link>
-            </nav>
-            <SearchForm />
-          </div>
-        </details>
+        <nav className="header-navigation" aria-label="Κύρια πλοήγηση">
+          <Link
+            href="/syntagma"
+            aria-current={pathname.startsWith("/syntagma") ? "page" : undefined}
+          >
+            Το Σύνταγμα
+          </Link>
+          <Link
+            href="/about"
+            aria-current={pathname === "/about" ? "page" : undefined}
+          >
+            Το εγχείρημα
+          </Link>
+        </nav>
       </div>
     </header>
   );

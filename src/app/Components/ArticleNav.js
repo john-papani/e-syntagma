@@ -17,11 +17,12 @@ export default function ArticleNav({
   if (query) context.set("q", query);
   return (
     <aside className="library-sidebar article-sidebar">
-      <details className="sidebar-disclosure">
-        <summary>
-          {articles
-            ? "Περιεχόμενα αυτού του Μέρους"
-            : "Περιεχόμενα Συντάγματος"}
+      <details className="sidebar-disclosure" key={currentId ?? selected.id}>
+        <summary className="sidebar-summary">
+          <span>
+            <strong>Περιεχόμενα</strong>
+            <span className="sidebar-summary-section">{selected.title}</span>
+          </span>
         </summary>
         <nav
           aria-label={

@@ -127,3 +127,12 @@ export function paragraphParts(text) {
   const number = text.match(/^(\s*\d+\.\s*)/)?.[0] || "";
   return { number, body: text.slice(number.length) };
 }
+
+export function searchArticles(articles, term) {
+  const number = term.match(/^(?:αρθρο\s+)?(\d+[α-ω]?)$/)?.[1];
+  if (number) return articles.filter((article) => articleId(article) === number);
+
+  return articles.filter((article) =>
+    normalize(`${article.title} ${article.content.join(" ")}`).includes(term),
+  );
+}

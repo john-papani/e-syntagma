@@ -14,12 +14,25 @@ const {
   sectionFor,
   paragraphParts,
   normalize,
+  searchArticles,
 } = await import(
   `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`
 );
 const articles = JSON.parse(
   await readFile(new URL("../public/syntagma.json", import.meta.url), "utf8"),
 );
+
+test("article number queries match the exact article, including Greek suffixes", () => {
+  for (const [query, expected] of [
+    ["1", ["1"]],
+    ["Άρθρο 16", ["16"]],
+    ["Άρθρο 5Α", ["5α"]],
+    ["999", []],
+  ]) {
+    assert.deepEqual(searchArticles(articles, normalize(query)).map(articleId), expected);
+  }
+  assert.ok(searchArticles(articles, "εκπαιδευση").length > 0);
+});
 
 test("every article has one stable route, section and constitutional part", () => {
   assert.equal(new Set(articles.map(articleId)).size, articles.length);

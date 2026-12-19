@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import articles from "../../../public/syntagma.json";
 import ArticleNav from "./ArticleNav";
+import SearchForm from "./SearchForm";
 import {
   sections,
   sectionFor,
   articleId,
   articleTitle,
   normalize,
+  searchArticles,
 } from "./constitution";
 
 function SearchExcerpt({ article, term }) {
@@ -39,13 +41,9 @@ export default function Articles() {
   const selected =
     sections.find((section) => section.id === params.get("section")) ||
     sections[0];
-  const visible = articles.filter((article) =>
-    term
-      ? normalize(`${article.title} ${article.content.join(" ")}`).includes(
-          term,
-        )
-      : sectionFor(article).id === selected.id,
-  );
+  const visible = term
+    ? searchArticles(articles, term)
+    : articles.filter((article) => sectionFor(article).id === selected.id);
   const context = new URLSearchParams();
   context.set("section", selected.id);
   if (query) context.set("q", query);
@@ -69,27 +67,31 @@ export default function Articles() {
           <div className="section-heading">
             <div>
               <p className="index-label">
-                {term ? "Αναζήτηση σε όλο το Σύνταγμα" : selected.part}
+                {term ? "Αναζήτηση σε όλο το Σύνταγμα" : `Ενότητα ${sections.indexOf(selected) + 1} από ${sections.length} · ${selected.part}`}
               </p>
               <h2 id="section-heading">
                 {term ? `Αποτελέσματα για «${query.trim()}»` : selected.title}
               </h2>
             </div>
-            {term && (
-              <button
-                type="button"
-                className="clear-search"
-                onClick={() => updateSearch("")}
-              >
-                Καθαρισμός
-              </button>
-            )}
+            <div className="index-search-controls">
+              <SearchForm
+                key={query}
+                id="index-search"
+                query={query}
+                section={selected.id}
+                placeholder="Αναζήτηση"
+              />
+              {term && (
+                <button
+                  type="button"
+                  className="clear-search"
+                  onClick={() => updateSearch("")}
+                >
+                  Καθαρισμός
+                </button>
+              )}
+            </div>
           </div>
-          <p className="result-count" role="status">
-            {visible.length} {visible.length === 1 ? "άρθρο" : "άρθρα"}
-            {!term &&
-              ` · ${selected.from}${selected.from !== selected.to ? `–${selected.to}` : ""}`}
-          </p>
           {visible.length === 0 ? (
             <div className="search-empty">
               <h3>Δεν βρέθηκαν άρθρα</h3>
@@ -121,9 +123,6 @@ export default function Articles() {
                           <SearchExcerpt article={article} term={term} />
                         </>
                       )}
-                    </span>
-                    <span className="article-arrow" aria-hidden="true">
-                      →
                     </span>
                   </Link>
                 </li>

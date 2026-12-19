@@ -38,9 +38,6 @@ export function ArticleListSkeleton() {
                 <span className="article-index-copy">
                   <Line width={index % 2 ? "80%" : "55%"} />
                 </span>
-                <span className="article-arrow">
-                  <Line className="skeleton-arrow" />
-                </span>
               </div>
             ))}
           </div>

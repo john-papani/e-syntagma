@@ -6,7 +6,6 @@ export default function HomePage() {
     <div className="site-container home-page">
       <section className="home-introduction">
         <div>
-          <p className="eyebrow">Ανεξάρτητη ψηφιακή βιβλιοθήκη</p>
           <h1>
             Το Σύνταγμα.
             <br />
@@ -16,29 +15,24 @@ export default function HomePage() {
             Το κείμενο του Συντάγματος της Ελλάδας, οργανωμένο για αναζήτηση,
             περιήγηση και προσεκτική ανάγνωση.
           </p>
-          <Link className="primary-link" href="/syntagma">
-            Περιήγηση στο Σύνταγμα <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div className="home-search">
-          <p className="eyebrow">Βρες το άρθρο που αναζητάς</p>
-          <SearchForm id="home-search" />
-          <p>Αναζήτηση με αριθμό άρθρου, θέμα ή λέξη από το κείμενο.</p>
-          <a
-            className="text-link"
-            href="https://www.hellenicparliament.gr/Vouli-ton-Ellinon/To-Politevma/Syntagma/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Το επίσημο κείμενο στη Βουλή ↗
-          </a>
+          <div className="home-search">
+            <SearchForm
+              id="home-search"
+              placeholder="π.χ. Άρθρο 16 ή εκπαίδευση"
+            />
+          </div>
+          <div className="home-actions">
+            <Link className="primary-link" href="/syntagma">
+              Περιήγηση στο Σύνταγμα
+            </Link>
+          </div>
         </div>
       </section>
       {/* <section className="home-contents" aria-labelledby="home-contents-title">
         <div className="home-section-heading">
           <h2 id="home-contents-title">Τέσσερα Μέρη. Ένα κείμενο αναφοράς.</h2>
           <Link className="text-link" href="/syntagma">
-            Όλα τα περιεχόμενα →
+            Όλα τα περιεχόμενα
           </Link>
         </div>
         <ol>
@@ -47,7 +41,6 @@ export default function HomePage() {
               <Link href={`/syntagma?section=${part.sections[0]}`}>
                 <span className="eyebrow">Μέρος {index + 1}</span>
                 <h3>{part.title}</h3>
-                <span aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
