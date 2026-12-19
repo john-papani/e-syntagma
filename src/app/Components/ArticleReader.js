@@ -72,7 +72,7 @@ export default function ArticleReader({
   navigation,
   text,
 }) {
-  const [size, setSize] = useState(13);
+  const [size, setSize] = useState(16);
   const [focused, setFocused] = useState(false);
   const [message, setMessage] = useState("");
 

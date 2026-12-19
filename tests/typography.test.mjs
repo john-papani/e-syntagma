@@ -28,12 +28,20 @@ test("compiled article typography resolves fonts on body and retains heading hie
   assert.ok(body["--font-serif"].includes("--font-editorial"));
   assert.ok(body["--font-sans"].includes("--font-interface"));
   const title = declarations(".article-heading h1");
-  assert.equal(title["font-weight"], "700");
-  assert.equal(title["font-family"], "var(--font-serif)");
-  assert.equal(title["font-size"], "clamp(2.25rem, 3.3vw, 2.625rem)");
+  assert.equal(title["font-weight"], "600");
+  assert.equal(title["font-family"], "var(--font-sans)");
+  assert.equal(title["font-size"], "clamp(1.375rem, 2.5vw, 1.75rem)");
   assert.equal(
     declarations(".constitutional-text")["font-family"],
     "var(--font-serif)",
   );
   assert.equal(declarations(".constitutional-text")["line-height"], "1.8");
+  assert.deepEqual(
+    [...rules.keys()].filter((selector) =>
+      Object.values(declarations(selector)).some((value) =>
+        value.includes("var(--font-serif)"),
+      ),
+    ),
+    [".search-excerpt", ".constitutional-text"],
+  );
 });
