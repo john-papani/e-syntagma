@@ -1,13 +1,27 @@
-import React from "react";
+import Link from "next/link";
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="text-center text-gray-400 text-sm p-4">
-      <p className="text-gray-500">
-        John-papani &copy; 2025. All rights reserved.
-      </p>
+    <footer className="site-footer">
+      <div className="site-container footer-grid">
+        <nav aria-label="Πληροφορίες και πηγές">
+          <Link href="/about">Σχετικά</Link>
+          <a
+            href="https://www.hellenicparliament.gr/Vouli-ton-Ellinon/To-Politevma/Syntagma/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Επίσημο κείμενο
+          </a>
+          <a
+            href="https://github.com/john-papani/e-syntagma"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
     </footer>
   );
 }
-
-export default Footer;

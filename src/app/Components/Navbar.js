@@ -1,59 +1,57 @@
 "use client";
-import React, { useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
-
-  const isActive = (path) => pathname === path;
-
-  const navigate = (path) => {
-    router.push(path);
-    setIsOpen(false);
-  };
-
   return (
-    <header className="bg-white shadow-md fixed top-0 left-0 w-full z-50">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1
-          onClick={() => navigate("/")}
-          className="text-2xl font-bold text-blue-700 tracking-wide cursor-pointer hover:opacity-80 transition"
-        >
-          e-Syntagma
-        </h1>
-
-        {/* Hamburger */}
+    <header className="site-header">
+      <div className="site-container header-inner">
+        <Link href="/" className="brand">
+          <span>e-Syntagma</span>
+        </Link>
         <button
-          className="md:hidden focus:outline-none"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="theme-toggle"
+          aria-label="Εναλλαγή φωτεινής και σκούρας εμφάνισης"
+          title="Εναλλαγή φωτεινής και σκούρας εμφάνισης"
+          onClick={() => {
+            const root = document.documentElement;
+            const theme = root.dataset.theme === "dark" ? "light" : "dark";
+            root.dataset.theme = theme;
+            try {
+              localStorage.setItem("theme", theme);
+            } catch {
+              // Keep the toggle usable when browser storage is unavailable.
+            }
+          }}
         >
-          <div className="space-y-1.5">
-            <span className="block w-6 h-0.5 bg-gray-700 transition-all"></span>
-            <span className="block w-6 h-0.5 bg-gray-700 transition-all"></span>
-            <span className="block w-6 h-0.5 bg-gray-700 transition-all"></span>
-          </div>
-        </button>
-
-        {/* Navigation Links */}
-        <nav
-          className={`${
-            isOpen ? "block" : "hidden"
-          } md:flex md:items-center md:space-x-6 absolute md:static top-16 left-0 w-full md:w-auto bg-white md:bg-transparent px-6 md:px-0 py-4 md:py-0 border-t md:border-0 shadow-md md:shadow-none`}
-        >
-          <button
-            onClick={() => navigate("/about")}
-            className={`block py-2 md:py-0 text-base font-medium hover:cursor-pointer ${
-              isActive("/about")
-                ? "text-blue-700"
-                : "text-gray-700 hover:text-blue-600"
-            } transition`}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
           >
-            Σχετικά
-          </button>
-          {/* Μπορείς να προσθέσεις κι άλλα links εδώ */}
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+          </svg>
+        </button>
+        <nav className="header-navigation" aria-label="Κύρια πλοήγηση">
+          <Link
+            href="/syntagma"
+            aria-current={pathname.startsWith("/syntagma") ? "page" : undefined}
+          >
+            Το Σύνταγμα
+          </Link>
+          <Link
+            href="/about"
+            aria-current={pathname === "/about" ? "page" : undefined}
+          >
+            Το εγχείρημα
+          </Link>
         </nav>
       </div>
     </header>
