@@ -1,21 +1,26 @@
 import "./globals.css";
-import { Inter, Noto_Serif } from "next/font/google";
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
+import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 
-const inter = Inter({
-  subsets: ["greek", "latin"],
+const interfaceFont = IBM_Plex_Sans({
   variable: "--font-interface",
+  subsets: ["latin", "greek"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
-const notoSerif = Noto_Serif({
-  subsets: ["greek", "latin"],
+
+const editorialFont = Source_Serif_4({
   variable: "--font-editorial",
+  subsets: ["latin", "greek"],
   display: "swap",
 });
 
 export const metadata = {
-  title: "e-Syntagma",
+  title: {
+    default: "Σύνταγμα της Ελλάδας · e-Syntagma",
+    template: "%s · e-Syntagma",
+  },
   description:
     "Ανεξάρτητη ψηφιακή βιβλιοθήκη του Συντάγματος της Ελλάδας. Αναζήτηση, ευρετήριο και ανάγνωση των άρθρων.",
 };
@@ -31,7 +36,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${inter.variable} ${notoSerif.variable} antialiased flex flex-col app-shell`}
+        className={`${interfaceFont.variable} ${editorialFont.variable} font-sans antialiased flex flex-col app-shell`}
       >
         <a href="#main-content" className="skip-link">
           Μετάβαση στο περιεχόμενο
@@ -42,7 +47,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
 
-        <Footer />
+        {/* <Footer /> */}
       </body>
     </html>
   );
