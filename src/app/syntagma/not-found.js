@@ -9,7 +9,7 @@ export default function NotFound() {
         Έλεγξε τον αριθμό του άρθρου ή χρησιμοποίησε το ευρετήριο.
       </p>
       <Link className="text-link" href="/syntagma">
-        Άνοιγμα ευρετηρίου →
+        Άνοιγμα ευρετηρίου
       </Link>
     </div>
   );

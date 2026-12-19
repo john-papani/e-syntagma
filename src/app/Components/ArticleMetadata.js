@@ -10,7 +10,7 @@ export default function ArticleMetadata({ article, id }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Βουλή των Ελλήνων ↗
+            Βουλή των Ελλήνων
           </a>
         </dd>
       </div>
@@ -25,7 +25,7 @@ export default function ArticleMetadata({ article, id }) {
           <dt>Πηγή δεδομένων</dt>
           <dd>
             <a href={article.link} target="_blank" rel="noopener noreferrer">
-              Αρχική καταχώριση ↗
+              Αρχική καταχώριση
             </a>
           </dd>
         </div>

@@ -11,14 +11,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Επίσημο κείμενο ↗
+            Επίσημο κείμενο
           </a>
           <a
             href="https://github.com/john-papani/e-syntagma"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub ↗
+            GitHub
           </a>
         </nav>
       </div>
